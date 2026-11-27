@@ -1,0 +1,120 @@
+\documentclass[12pt]{article}
+ 
+\usepackage[margin=1in]{geometry} 
+\usepackage{amsmath,amsfonts,amsthm,amssymb}
+\usepackage{mathtools}
+\usepackage{pifont}
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{matlab-prettifier}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{bm}
+
+\lstdefinestyle{tex-style} {
+	language=Matlab,                           % Code langugage
+	basicstyle=\ttfamily,                   % Code font, Examples: \footnotesize, \ttfamily
+	%keywordstyle=\color{OliveGreen},        % Keywords font ('*' = uppercase)
+	commentstyle=\color{gray},              % Comments font
+	numbers=none,                           % Line nums position
+	numberstyle=\tiny,                      % Line-numbers fonts
+	stepnumber=1,                           % Step between two line-numbers
+	numbersep=5pt,                          % How far are line-numbers from code
+	%backgroundcolor=\color{gray}, % Choose background color
+	frame=single,                             % A frame around the code
+	tabsize=2,                              % Default tab size
+	captionpos=b,                           % Caption-position = bottom
+	breaklines=true,                        % Automatic line breaking?
+	breakatwhitespace=false,                % Automatic breaks only at whitespace?
+	showspaces=false,                       % Dont make spaces visible
+	showtabs=false,                         % Dont make tabls visible
+	columns=flexible,                       % Column format
+	morekeywords={__global__, __device__}  % CUDA specific keywords
+}
+\lstset{style=tex-style}
+ 
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+ 
+\newenvironment{theorem}[2][Theorem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{lemma}[2][Lemma]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{exercise}[2][Exercise]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{question}[2][Question]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{corollary}[2][Corollary]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+
+\newenvironment{solution}{\begin{proof}[Solution]}{\end{proof}}
+
+%%%%%%% Table Packages %%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc} 
+\usepackage{tabularx,ragged2e,booktabs}
+\newcolumntype{C}[1]{>{\Centering}m{#1}}
+\renewcommand\tabularxcolumn[1]{C{#1}}
+\newcommand{\ra}[1]{\renewcommand{\arraystretch}{#1}}
+\usepackage{makecell}
+\usepackage{tikz}
+\usetikzlibrary{tikzmark,calc}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}
+
+ 
+\begin{document}
+ 
+% --------------------------------------------------------------
+%                         Start here
+% --------------------------------------------------------------
+ 
+\title{Homework 9}
+\author{MEGN544/ROBO554 Robot Mechanics: Kinematics, Dynamics, and Control  
+\\ 
+Dr. George Kontoudis\\
+Department of Mechanical Engineering\\
+Colorado School of Mines}
+\date{Fall 2026}
+ 
+\maketitle
+
+\begin{problem}{1}
+A dinner plate with \SI{20}{cm} diameter and \SI{5}{mm} thickness made of aluminum is oriented such that its $z$ direction is orthogonal to the disk. Model the plate as a uniform solid cylinder of density $\rho = 2{,}700$\,kg/m$^3$, with $\hat{\bm{z}}_{\text{disk}}$ along its symmetry axis. The orientation is given by,
+\[
+{}^0\bm{R}_{\text{disk}} = \begin{bmatrix}
+0.96406 & 0.26109 & 0.04923\\
+-0.23909 & 0.93334 & -0.26780\\
+-0.11587 & 0.24640 & 0.96222
+\end{bmatrix}.
+\]
+Consider that the plate is rotating with angular velocity ${}^0\bm{\omega} = \begin{bmatrix}0 & 0 & 1\end{bmatrix}^{\intercal}$\,rad/s and the applied wrench at the center of mass by neglecting gravity is computed as,
+\[
+\begin{bmatrix}\bm{F}\\ \bm{n}\end{bmatrix} = \begin{bmatrix}0.1 & 0.2 & 0.3 & 0.4 & 0.5 & 0.6\end{bmatrix}^{\intercal},
+\]
+with $\bm{F}$ in N and $\bm{n}$ in Nm, both expressed in the world frame.
+\begin{enumerate}[label=(\alph*)]
+\item What is the mass and inertia tensor in the disk's frame? \emph{Hint:} For a uniform solid cylinder of radius $r$ and thickness $h$, taken about the center of mass with $\hat{\bm{z}}$ along the symmetry axis,
+\[
+\bm{J}_{\text{disk}} = \begin{bmatrix}
+\frac{m}{12}(3r^2+h^2) & 0 & 0\\
+0 & \frac{m}{12}(3r^2+h^2) & 0\\
+0 & 0 & \frac{1}{2}mr^2
+\end{bmatrix}.
+\]
+\item What is the mass and inertia tensor in the world's frame?
+\item What would the instantaneous linear and angular acceleration of the center of mass be if no wrench was applied?
+\item What is the instantaneous linear and angular acceleration of the disk with the wrench applied?
+\end{enumerate}
+\end{problem}
+
+\end{document}

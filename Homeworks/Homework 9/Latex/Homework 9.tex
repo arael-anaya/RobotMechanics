@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+
+% ====================================================
+% PACKAGES
+% ====================================================
+\usepackage[margin=1in, headheight=13.6pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{tcolorbox}
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{siunitx}
+\usepackage{bm}
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\usepackage{indentfirst}
+\usepackage[justification=centering]{caption}
+\usepackage{pdfpages}
+\usepackage{listings}
+
+\lstdefinestyle{pystyle}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue!60!black}\bfseries,
+    commentstyle=\color{green!40!black}\itshape,
+    stringstyle=\color{orange!70!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=6pt,
+    breaklines=true,
+    breakatwhitespace=false,
+    showstringspaces=false,
+    frame=single,
+    rulecolor=\color{gray!50},
+    tabsize=4
+}
+\lstset{style=pystyle}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\Assignment\ |\ \course}
+\rhead{\Name\ |\ \today}
+\cfoot{Page \thepage\ of~\pageref{LastPage}}
+
+\hypersetup{
+    colorlinks,
+    linkcolor={red!50!black},
+    citecolor={blue!50!black},
+    urlcolor={blue!80!black}
+}
+
+\newcommand{\Name}{Arael Anaya}
+\newcommand{\Assignment}{Homework 9}
+\newcommand{\course}{Robot Mechanics}
+
+% Boxed final-answer environment
+\newtcolorbox{result}{
+    colback=blue!3!white,
+    colframe=blue!40!black,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+
+% Boxed problem-statement environment
+\newtcolorbox{statement}{
+    colback=gray!5!white,
+    colframe=gray!50!black,
+    boxrule=0.4pt,
+    arc=2pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+
+% Visible placeholder for work not yet added
+\newcommand{\workplaceholder}{%
+    \par\vspace{4pt}\noindent\textcolor{gray!60}{\itshape [Work not yet added: paste solution here]}\par\vspace{4pt}%
+}
+
+% Boxed correction-note environment (flags a fix made to the original hand calc)
+\newtcolorbox{fixnote}{
+    colback=orange!5!white,
+    colframe=orange!55!black,
+    boxrule=0.5pt,
+    arc=2pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    fontupper=\small
+}
+
+% Notation macros (matching course conventions)
+\newcommand{\T}{\bm{T}}
+\newcommand{\R}{\bm{R}}
+\newcommand{\dvec}{\bm{d}}
+\newcommand{\framen}[1]{\{#1\}}
+\newcommand{\khat}{\widehat{\bm{k}}}
+\newcommand{\wvec}{\bm{\omega}}
+\newcommand{\xivec}{\bm{\xi}}
+\newcommand{\vvec}{\bm{v}}
+\newcommand{\Omvec}{\bm{\Omega}}
+\newcommand{\Rotx}{\operatorname{Rot}_x}
+\newcommand{\Roty}{\operatorname{Rot}_y}
+\newcommand{\Rotz}{\operatorname{Rot}_z}
+\newcommand{\atantwo}{\operatorname{atan2}}
+\newcommand{\skewx}[1]{\left[#1\right]_{\times}}
+
+\begin{document}
+
+% ====================================================
+% PROBLEM 1
+% ====================================================
+\section*{Problem 1}
+
+\begin{statement}
+A dinner plate with \SI{20}{cm} diameter and \SI{5}{mm} thickness made of aluminum is oriented such that its $z$ direction is orthogonal to the disk. Model the plate as a uniform solid cylinder of density $\rho = 2{,}700$\,kg/m$^3$, with $\hat{\bm{z}}_{\text{disk}}$ along its symmetry axis. The orientation is given by,
+\[
+{}^0\bm{R}_{\text{disk}} = \begin{bmatrix}
+0.96406 & 0.26109 & 0.04923\\
+-0.23909 & 0.93334 & -0.26780\\
+-0.11587 & 0.24640 & 0.96222
+\end{bmatrix}.
+\]
+Consider that the plate is rotating with angular velocity ${}^0\bm{\omega} = \begin{bmatrix}0 & 0 & 1\end{bmatrix}^{\intercal}$\,rad/s and the applied wrench at the center of mass by neglecting gravity is computed as,
+\[
+\begin{bmatrix}\bm{F}\\ \bm{n}\end{bmatrix} = \begin{bmatrix}0.1 & 0.2 & 0.3 & 0.4 & 0.5 & 0.6\end{bmatrix}^{\intercal},
+\]
+with $\bm{F}$ in N and $\bm{n}$ in Nm, both expressed in the world frame.
+\begin{enumerate}[label=(\alph*)]
+\item What is the mass and inertia tensor in the disk's frame? \emph{Hint:} For a uniform solid cylinder of radius $r$ and thickness $h$, taken about the center of mass with $\hat{\bm{z}}$ along the symmetry axis,
+\[
+\bm{J}_{\text{disk}} = \begin{bmatrix}
+\frac{m}{12}(3r^2+h^2) & 0 & 0\\
+0 & \frac{m}{12}(3r^2+h^2) & 0\\
+0 & 0 & \frac{1}{2}mr^2
+\end{bmatrix}.
+\]
+\item What is the mass and inertia tensor in the world's frame?
+\item What would the instantaneous linear and angular acceleration of the center of mass be if no wrench was applied?
+\item What is the instantaneous linear and angular acceleration of the disk with the wrench applied?
+\end{enumerate}
+\end{statement}
+
+\textbf{Solution.} All numerical values were computed with the Python script in Appendix~A.
+
+\paragraph{(a) Mass and inertia tensor, disk frame.} The radius is $r = d/2 = 0.1$\,m and the thickness is $h = 0.005$\,m. The mass of the solid cylinder is
+\[
+m = \rho\pi r^2 h = (2700)\,\pi\,(0.1)^2(0.005) = 0.42412\ \text{kg}.
+\]
+The principal moments of inertia about the center of mass are
+\[
+J_{xx} = J_{yy} = \frac{m}{12}\left(3r^2+h^2\right) = 1.06117\times10^{-3}\ \text{kg\,m}^2,
+\qquad
+J_{zz} = \frac{1}{2}mr^2 = 2.12058\times10^{-3}\ \text{kg\,m}^2.
+\]
+\begin{result}
+\[
+m = 0.42412\ \text{kg},
+\qquad
+\bm{J}_{\text{disk}} = \begin{bmatrix}
+1.06117 & 0 & 0\\
+0 & 1.06117 & 0\\
+0 & 0 & 2.12058
+\end{bmatrix}\times10^{-3}\ \text{kg\,m}^2.
+\]
+\end{result}
+
+\paragraph{(b) Mass and inertia tensor, world frame.} Mass is a scalar, so it does not depend on the frame. The inertia tensor is rotated into the world frame by the following transform
+\[
+{}^0\bm{I} = {}^0\R_{\text{disk}}\,\bm{J}_{\text{disk}}\,{}^0\R_{\text{disk}}^{\intercal}.
+\]
+\begin{result}
+\[
+m = 0.42412\ \text{kg},
+\qquad
+{}^0\bm{I} = \begin{bmatrix}
+\phantom{-}1.06374 & -0.01396 & \phantom{-}0.05018\\
+-0.01396 & \phantom{-}1.13715 & -0.27299\\
+\phantom{-}0.05018 & -0.27299 & \phantom{-}2.04205
+\end{bmatrix}\times10^{-3}\ \text{kg\,m}^2.
+\]
+\end{result}
+
+\paragraph{(c) Accelerations with no wrench.} The Newton--Euler equations about the center of mass, with every quantity expressed in the world frame, are
+\[
+\bm{F} = m\,\bm{a},
+\qquad
+\bm{n} = {}^0\bm{I}\,\bm{\alpha} + \wvec\times\left({}^0\bm{I}\,\wvec\right).
+\]
+With $\bm{F} = \bm{0}$ and $\bm{n} = \bm{0}$,
+\[
+\bm{a} = \bm{0},
+\qquad
+\bm{\alpha} = -\,{}^0\bm{I}^{-1}\left[\wvec\times\left({}^0\bm{I}\,\wvec\right)\right],
+\]
+where the gyroscopic term is
+\[
+\wvec\times\left({}^0\bm{I}\,\wvec\right) = \begin{bmatrix}2.72994 & 0.50181 & 0\end{bmatrix}^{\intercal}\times10^{-4}\ \text{Nm}.
+\]
+\begin{result}
+\[
+\bm{a} = \begin{bmatrix}0\\0\\0\end{bmatrix}\ \text{m/s}^2,
+\qquad
+\bm{\alpha} = \begin{bmatrix}-0.25726\\-0.04729\\\phantom{-}0.00000\end{bmatrix}\ \text{rad/s}^2.
+\]
+\end{result}
+
+\paragraph{(d) Accelerations with the applied wrench.} Solving the same two equations with $\bm{F} = \begin{bmatrix}0.1 & 0.2 & 0.3\end{bmatrix}^{\intercal}$\,N and $\bm{n} = \begin{bmatrix}0.4 & 0.5 & 0.6\end{bmatrix}^{\intercal}$\,Nm gives
+\[
+\bm{a} = \frac{\bm{F}}{m},
+\qquad
+\bm{\alpha} = {}^0\bm{I}^{-1}\left[\bm{n} - \wvec\times\left({}^0\bm{I}\,\wvec\right)\right].
+\]
+\begin{result}
+\[
+\bm{a} = \begin{bmatrix}0.23579\\0.47157\\0.70736\end{bmatrix}\ \text{m/s}^2,
+\qquad
+\bm{\alpha} = \begin{bmatrix}365.95\\529.52\\355.62\end{bmatrix}\ \text{rad/s}^2.
+\]
+\end{result}
+
+\bigskip
+% ====================================================
+% APPENDIX A: CODE
+% ====================================================
+\newpage
+\section*{Appendix A: Code}
+
+% Listings are skipped until the code file exists, so a missing file cannot break the build.
+\newcommand{\codelisting}[2]{%
+    \IfFileExists{../Code/#1}{\lstinputlisting[language=#2, caption={\detokenize{#1}}]{"../Code/#1"}}%
+    {\noindent\textcolor{gray!60}{\itshape [#1 not yet written]}}%
+}
+
+\subsection*{problem1.py}\codelisting{problem1.py}{Python}
+
+% ====================================================
+% APPENDIX B: HAND CALCULATIONS
+% ====================================================
+% Included only when a scan is present.
+\IfFileExists{../Homework_9_hand_calcs.png}{%
+    \newpage
+    \section*{Appendix B: Hand Calculations}\label{app:hand}
+    \includepdf[pages=-, landscape, pagecommand={\thispagestyle{plain}}, scale=0.95]{../Homework_9_hand_calcs.png}%
+}{}
+
+\end{document}
